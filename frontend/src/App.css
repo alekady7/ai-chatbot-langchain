@@ -1,0 +1,265 @@
+:root {
+  --bg-color: #1a1a1a;
+  --sidebar-bg: #262626;
+  --input-bg: #333333;
+  --text-color: #e5e5e5;
+  --user-bubble: #3b82f6; /* Blue */
+  --ai-bubble: #2d2d2d;   /* Dark Gray */
+  --border-color: #404040;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-right: 1px solid #333;
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 20px;
+}
+
+.new-chat-btn:hover {
+  background-color: #404040;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-item {
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ccc;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.history-item:hover, .history-item.active {
+  background-color: #3a3a3a;
+  color: white;
+}
+
+/* --- Chat Area --- */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  position: relative;
+}
+
+.messages-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  padding-bottom: 80px; /* Space for input area */
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Message Styling --- */
+.message {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar.user { background-color: transparent; }
+.avatar.ai { background-color: #10a37f; color: white; } /* Green for AI */
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 650px;
+}
+
+.message.user .message-content {
+  align-items: flex-end;
+}
+
+.bubble {
+  padding: 6px 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  width: fit-content;
+}
+
+.bubble.user {
+  background-color: var(--user-bubble);
+  color: white;
+}
+
+.bubble.ai {
+  background-color: var(--ai-bubble);
+  color: #e5e5e5;
+}
+
+/* Remove default paragraph margins inside markdown */
+.bubble p {
+  margin: 0;
+}
+.bubble p + p {
+  margin-top: 8px;
+}
+
+/* --- Copy Button (Below Bubble) --- */
+.message-footer {
+  margin-top: 4px;
+  display: flex;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s;
+}
+
+.message:hover .message-footer {
+  opacity: 1; /* Show on hover */
+}
+
+.copy-btn-below {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.copy-btn-below:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Input Area --- */
+.input-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, var(--bg-color) 80%, transparent);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.chat-input {
+  width: 100%;
+  max-width: 700px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.chat-input:focus {
+  border-color: #666;
+}
+
+.send-btn {
+  background-color: var(--user-bubble);
+  border: none;
+  color: white;
+  padding: 0 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.send-btn:disabled {
+  background-color: #444;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+/* Upload Button (Paperclip) */
+.icon-btn {
+  background: none;         /* No background normally */
+  border: none;
+  color: #888;             /* Subtle gray like the copy button */
+  cursor: pointer;
+  padding: 10px;           /* Breathing room */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Hover Effect */
+.icon-btn:hover {
+  color: #e5e5e5;                   /* Brighter white */
+  background-color: rgba(255, 255, 255, 0.1); /* Subtle background on hover only */
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
